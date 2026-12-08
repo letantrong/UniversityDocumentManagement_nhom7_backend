@@ -5,10 +5,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Application.Features.Auth; 
+using Application.Features.DocumentWorkflow;
+using Application.Features.DocumentPermissions;
 
 
 namespace Infrastructure;
-
 public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
@@ -31,7 +32,13 @@ public static class DependencyInjection
 
         // Trong hàm AddApplication:
         services.AddScoped<IAuthService, AuthService>();
-
+        
+        // Workflow & Realtime services
+        services.AddScoped<IDocumentPermissionService, DocumentPermissionService>();
+        services.AddScoped<IAuditLogService, AuditLogService>();
+        
+        services.AddScoped<IDocumentWorkflowService, DocumentWorkflowService>();
+        
         return services;
     }
 }

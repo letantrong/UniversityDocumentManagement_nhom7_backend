@@ -5,7 +5,9 @@ using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using System.Text;
 using WebApi.Middlewares;
-
+using WebApi.Hubs;
+using Application.Common.Interfaces;
+using WebApi.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // 1. Đăng ký các tầng theo Clean Architecture
@@ -13,7 +15,8 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddControllers();
-
+builder.Services.AddSignalR();
+builder.Services.AddScoped<IRealtimeNotificationService, SignalRRealtimeNotificationService>();
 
 // 2.1 Cấu hình JWT Authentication
 var jwtSecret = builder.Configuration["JwtSettings:Secret"] ?? "YourSuperSecretKeyForDevelopmentPhaseOnlyChangeInProduction2026!";
@@ -83,6 +86,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHub<DocumentWorkflowHub>("/hubs/document-workflow");
 
 // Tự động chuyển hướng từ trang chủ vào trang tài liệu API
 app.MapGet("/", () => Results.Redirect("/scalar/v1"));
