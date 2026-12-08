@@ -13,6 +13,10 @@ namespace Application.Common.Interfaces
         DbSet<UserRole> UserRoles { get; }
         DbSet<Department> Departments { get; }
         DbSet<DocumentStation> Stations { get; }
+        DbSet<AuditLog> AuditLogs { get; }
+        DbSet<DocumentPermission> DocumentPermissions { get; }
+        DbSet<Document> Documents { get; }
+        DbSet<DocumentApprovalHistory> DocumentApprovalHistories { get; }
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     }
 }
